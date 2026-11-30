@@ -1,0 +1,55 @@
+name: Update
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-update
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      changed: ${{ steps.gate.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      - run: nix develop --command python3 test-ci-update.py
+      - id: gate
+        run: nix develop --command python3 scripts/ci-update.py
+      - if: steps.gate.outputs.changed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validated-sources
+          path: sources.json
+          retention-days: 1
+  publish:
+    needs: validate
+    if: needs.validate.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: validated-sources
+          path: candidate
+      - name: Publish validated metadata
+        run: |
+          python3 scripts/ci-update.py --verify sources.json candidate/sources.json
+          cp candidate/sources.json sources.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sources.json
+          git -c commit.gpgsign=false commit -m 'chore: update Orca IDE sources'
+          git push origin HEAD:"$TARGET_BRANCH"
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
