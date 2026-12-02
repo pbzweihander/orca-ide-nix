@@ -1,0 +1,15 @@
+notify() { if command -v notify-send >/dev/null; then notify-send "Orca IDE" "$1" || true; fi; }
+store_path() { nix profile list --json | jq -er '.elements["orca-ide"].storePaths[0] // ""'; }
+old=$(store_path)
+if [[ -z "$old" ]]; then echo "Orca IDE is not installed; skipping."; exit 0; fi
+if nix profile upgrade orca-ide; then
+  new=$(store_path)
+else
+  notify "Orca IDE update failed. See journalctl --user -u orca-ide-update.service."
+  exit 1
+fi
+if [[ "$old" != "$new" ]]; then
+  if command -v kbuildsycoca6 >/dev/null; then kbuildsycoca6 || true; fi
+  old=${old##*-orca-ide-}; new=${new##*-orca-ide-}
+  notify "Orca $old -> $new installed. Quit Orca and its daemon (orca-daemon-*.scope) and start it again to use the new version. https://github.com/stablyai/orca/releases/tag/v$new"
+fi

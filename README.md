@@ -15,6 +15,18 @@ Restart Orca after upgrading. Keep old generations until restart: the running
 application and its generated CLI shim still reference the old store path.
 Check `nix profile list` for the entry name if Nix assigned a different one.
 
+## Automatic user updates
+
+Run `nix run github:pbzweihander/orca-ide-nix#setup` to install Orca if absent
+and enable a daily 09:30 local user timer (missed runs catch up at login).
+Re-running setup replaces its two units without duplicating the timer.
+The service uses a login shell to find Nix and resolves `#update` from GitHub;
+it does not retain a disposable setup store path. Network access is required.
+Inspect with `journalctl --user -u orca-ide-update.service`.
+Disable with `systemctl --user disable --now orca-ide-update.timer`.
+Updates never restart Orca. Quit both the GUI and `orca-daemon-*.scope`
+before relaunching; keep old profile generations until then.
+
 ## Why native?
 
 AppImage FHS/bubblewrap changes the environment inherited by terminals and agents,
