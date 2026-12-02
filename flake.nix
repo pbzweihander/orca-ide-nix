@@ -22,17 +22,14 @@
           setup = pkgs.writeShellApplication {
             name = "orca-ide-setup";
             runtimeInputs = [
-              pkgs.nix
               pkgs.jq
-              pkgs.coreutils
-              pkgs.systemd
             ];
             text = builtins.readFile ./scripts/setup.sh;
           };
           update = pkgs.writeShellApplication {
             name = "orca-ide-update";
             runtimeInputs = [
-              pkgs.nix
+              pkgs.libnotify
               pkgs.jq
             ];
             text = builtins.readFile ./scripts/update-user.sh;
