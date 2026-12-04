@@ -16,7 +16,7 @@ printf '%s\n' '[Unit]' 'Description=Update Orca IDE user profile' \
   'ExecStart=/bin/sh -lc "exec nix run github:pbzweihander/orca-ide-nix#update"' \
   > "$units/orca-ide-update.service"
 printf '%s\n' '[Unit]' 'Description=Daily Orca IDE update' \
-  '[Timer]' 'OnCalendar=*-*-* 09:30:00' 'Persistent=true' \
+  '[Timer]' 'OnCalendar=*-*-* 08:30:00' 'Persistent=true' \
   '[Install]' 'WantedBy=timers.target' > "$units/orca-ide-update.timer"
 systemctl --user daemon-reload
 systemctl --user enable --now orca-ide-update.timer

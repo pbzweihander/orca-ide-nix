@@ -18,7 +18,7 @@ Check `nix profile list` for the entry name if Nix assigned a different one.
 ## Automatic user updates
 
 Run `nix run github:pbzweihander/orca-ide-nix#setup` to install Orca if absent
-and enable a daily 09:30 local user timer (missed runs catch up at login).
+and enable a daily 08:30 local user timer (missed runs catch up at login).
 Re-running setup replaces its two units without duplicating the timer.
 The service uses a login shell to find Nix and resolves `#update` from GitHub;
 it does not retain a disposable setup store path. Network access is required.
@@ -37,7 +37,8 @@ unprivileged namespace sandbox. Upstream deb assets remain upstream software.
 
 ## Updates and verification
 
-Daily CI runs `update.sh`, then tests and builds x86_64-linux with non-GUI CLI
+CI is scheduled at 22:17 and 13:17 UTC (07:17 and 22:17 KST); GitHub may delay runs.
+Each run executes `update.sh`, then tests and builds x86_64-linux with non-GUI CLI
 and Electron Node-mode smoke checks before committing only `sources.json`.
 Direct commits avoid requiring a PAT or relying on GITHUB_TOKEN-created PRs to
 trigger another workflow. Token pushes do not trigger the push workflow; the
