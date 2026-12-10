@@ -9,7 +9,16 @@ else
   exit 1
 fi
 if [[ "$old" != "$new" ]]; then
-  if command -v kbuildsycoca6 >/dev/null; then kbuildsycoca6 || true; fi
+  if command -v kbuildsycoca6 >/dev/null; then
+    ( cache_builder=$(readlink -f "$(command -v kbuildsycoca6)")
+      cache_builder="${cache_builder%/*}/.kbuildsycoca6-wrapped"
+      # Bypass NixOS data-dir prefixes and use the current desktop manager environment.
+      if [[ -x "$cache_builder" ]] && command -v systemd-run >/dev/null; then
+        systemd-run --user --wait --collect "$cache_builder" --noincremental
+      else
+        kbuildsycoca6
+      fi ) || true
+  fi
   old=${old##*-orca-ide-}; new=${new##*-orca-ide-}
   notify "Orca $old -> $new installed. Quit Orca and its daemon (orca-daemon-*.scope) and start it again to use the new version. https://github.com/stablyai/orca/releases/tag/v$new"
 fi
