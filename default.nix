@@ -141,7 +141,13 @@ stdenv.mkDerivation {
     rm "$out/share/orca-ide/chrome-sandbox"
     makeWrapper "$out/share/orca-ide/orca-ide" "$out/libexec/orca-ide/orca-ide-gui" \
       --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
-      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
+      --suffix PATH : ${
+        lib.makeBinPath [
+          xdg-utils
+          glib
+          libsecret
+        ]
+      } \
       --add-flags "--disable-setuid-sandbox" \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-wayland-ime}}"
 
