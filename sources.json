@@ -1,11 +1,11 @@
 {
-  "version": "1.4.327",
+  "version": "1.4.328",
   "x86_64-linux": {
-    "url": "https://github.com/stablyai/orca/releases/download/v1.4.327/orca-ide_1.4.327_amd64.deb",
-    "hash": "sha512-28RJ6NTYeq5ulLPeOomRPEhrleqv2VDZyYSGZXBssQ44SOX7EcmVkX5Q4rqqZZO1P2mfn2GCzd6HjC7ZfAwl+g=="
+    "url": "https://github.com/stablyai/orca/releases/download/v1.4.328/orca-ide_1.4.328_amd64.deb",
+    "hash": "sha512-zWB78nFbyFy6aFf8aGYfJYqez3nrZwOmAeeOKe23eOAomF8f+qMz2KALoGFFbd0ypYo+lpYjMr2Xzj79snlgTA=="
   },
   "aarch64-linux": {
-    "url": "https://github.com/stablyai/orca/releases/download/v1.4.327/orca-ide_1.4.327_arm64.deb",
-    "hash": "sha512-aTNeT+Y7ZCDn5XY5jZ7Fm2HuDfM/UBqPqI2+rXvb8zMdqYvW9cgphyYKRITBflR0J6nzj9JZtfUJJIHxwSOAjA=="
+    "url": "https://github.com/stablyai/orca/releases/download/v1.4.328/orca-ide_1.4.328_arm64.deb",
+    "hash": "sha512-BZ0GHMoFMKBmogUqSti1HNgtpBhzHFDXxa+wus6nMxwLI0VR2KrAXgs4odRnBZR1jxe33+1En+50+98YvgJpLQ=="
   }
 }
